@@ -15,30 +15,33 @@ const esc=(s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 const btn=(label,ev,cn="btn",extra="")=>'<button type="button" class="'+cn+'" data-do="'+ev+'" '+extra+'>'+label+'</button>';
 const key=(l,v)=>'<div class="key"><span>'+l+'</span><strong>'+v+'</strong></div>';
 const chip=x=>'<span class="chip">'+x+'</span>';
-const wallets={a:{label:"节点钱包 A",address:"0x8e41…92B7",days:30,id:"GIFT-A-001"},b:{label:"节点钱包 B",address:"0xB74c…E160",days:60,id:"GIFT-B-001"},u:{label:"普通钱包",address:"0x3A62…18d4",days:0,id:""}};
+const wallets={a:{label:"早期节点钱包 A",address:"0x8e41…92B7",days:30,id:"GIFT-A-001"},b:{label:"早期节点钱包 B",address:"0xB74c…E160",days:60,id:"GIFT-B-001"},n:{label:"其他节点钱包",address:"0x7C31…9D02",days:0,id:""},u:{label:"普通钱包",address:"0x3A62…18d4",days:0,id:""}};
+const isNode=w=>w!=="u",eligible=w=>wallets[w].days>0;
 const accounts={phone:{type:"手机号",mask:"+1 202****0123",uid:"OA-6721"},x:{type:"X",mask:"@n***demo",uid:"OA-6722"},apple:{type:"Apple ID",mask:"a***@privaterelay.appleid.com",uid:"OA-6723"},google:{type:"谷歌邮箱",mask:"n***@gmail.com",uid:"OA-6724"}};
 const rewards={compute:"奥德赛算力收益",stake:"奥德赛质押收益",refPower:"奥德赛算力认购推广收益",refStake:"奥德赛质押推广等级收益",level:"奥德赛级别分红",swap:"奥德赛的Swap手续费分红"};
 const sc=[
- ["idle","01","未连接钱包","点击连接 MetaMask 识别节点身份；普通用户连接时不弹窗，后期领取收益时检查绑定。"],
- ["check","02","核验 OneAI 登录态","连接钱包、确认节点身份后自动调用接口 AA；已登录直接进入 05。"],
+ ["idle","01","未连接钱包","点击连接 MetaMask 识别节点身份；节点连接即校验；取消后切页、领取再次校验，入金例外。"],
+ ["check","02","核验 OneAI 登录态","连接钱包、确认节点身份后自动调用接口 AA；已登录进入 05 或 06。"],
  ["login","03","OneAI 未登录","同一判断弹窗的未登录状态；登录／注册后返回，重新核验 AA。"],
- ["claim","04","领取收益前绑定","后期所有用户领取六类收益前均需绑定；普通用户不获得节点赠送时长。"],
- ["confirm","05","确认接收账号","展示 AA 返回的账号类型、账号信息；仅有节点权益时展示赠送时长。确认后调起钱包签名授权。"],
- ["pending","06","已绑定 · 发放处理中","授权成功且绑定完成，独立展示权益发放状态。"],
- ["sent","07","已绑定 · 时长到账","显示已绑定账号及当前钱包的赠送记录。"],
- ["failed","08","已绑定 · 发放失败","按原权益单重试，不重新绑定或签名。"],
- ["shared","09","多钱包累计赠送","钱包 A 30 天 + B 60 天，接收同一账号可累计 90 天。"],
- ["repeat","10","同一权益防重复","重试同一权益单仅更新结果，不增加时长。"]
+ ["claim","04","领取收益前绑定","节点领取必须绑定；后期普通用户领取六类收益也必须绑定。"],
+ ["confirm","05","确认绑定账号（早期节点）","展示账号信息及早期节点赠送时长，确认后调起钱包签名授权。"],
+ ["confirm-normal","06","确认绑定账号（普通用户）","展示钱包与当前 OneAI 账号，无赠送时长。签名完成后可继续原领取。"],
+ ["pending","07","已绑定 · 发放处理中","授权成功且绑定完成，独立展示权益发放状态。"],
+ ["sent","08","已绑定 · 时长到账","同一地址绑定成功后不能换绑或再次赠送。"],
+ ["failed","09","已绑定 · 发放失败","按原权益单重试，不重新绑定或签名。"],
+ ["shared","10","多钱包累计赠送","钱包 A 30 天 + B 60 天，接收同一账号可累计 90 天。"],
+ ["repeat","11","同一权益防重复","同一地址不能重复绑定或赠送；重试原权益单不增加时长。"]
 ];
-const options={policy:{required:"后期强制绑定（演示）",off:"未启用领取限制"},reward:rewards,wallet:{a:"节点钱包 A",b:"节点钱包 B",u:"非节点钱包"},session:{logged:"OneAI 已登录",none:"OneAI 未登录",error:"AA 接口异常"},account:{phone:"手机号",x:"X",apple:"Apple ID",google:"谷歌邮箱"},signature:{ok:"用户同意签名",reject:"用户拒绝签名"},grant:{sent:"已确认到账",pending:"待 OneAI 确认",failed:"可重试失败"}};
+const options={policy:{required:"后期强制绑定（演示）",off:"未启用领取限制"},reward:rewards,wallet:{a:"早期节点钱包 A",b:"早期节点钱包 B",n:"其他节点钱包（无赠送）",u:"非节点钱包"},session:{logged:"OneAI 已登录",none:"OneAI 未登录",error:"AA 接口异常"},account:{phone:"手机号",x:"X",apple:"Apple ID",google:"谷歌邮箱"},signature:{ok:"用户同意签名",reject:"用户拒绝签名"},grant:{sent:"已确认到账",pending:"待 OneAI 确认",failed:"可重试失败"}};
 const labels={policy:"收益领取绑定政策",reward:"模拟收益领取入口",wallet:"选择钱包",session:"接口 AA 登录态",account:"AA 返回账号类型",signature:"钱包授权结果",grant:"发放状态"};
 const defaults=()=>({policy:"required",reward:"compute",wallet:"a",session:"logged",account:"phone",signature:"ok",grant:"sent"});
-let C=defaults(),L={},B={},S={},epoch=0,currentView="demo";
-const q=(w,state,scene=state,account=C.account,claim=null)=>({w,state,scene,account,claim,notice:""});
+let C=defaults(),L={},B={},S={},epoch=0,currentView="demo",route="home";
+const boundFor=w=>B[w]||L[wallets[w].id];
+const q=(w,state,scene=state,account=C.account,claim=null,intent=null)=>({w,state,scene,account,claim,intent,notice:""});
 const statusNames={pending:"发放处理中",sent:"已到账",failed:"发放失败"};
 const rec=(w,status,a)=>({w,status,account:a,...accounts[a],id:wallets[w].id,days:wallets[w].days});
 function sample(id){
- let w=id==="claim"?"u":id==="shared"?"b":"a",s=q(w,id,id,"phone",id==="claim"?"compute":null);
+ let w=["claim","confirm-normal"].includes(id)?"u":id==="shared"?"b":"a",s=q(w,id==="confirm-normal"?"confirm":id,id,"phone",["claim","confirm-normal"].includes(id)?"compute":null);
  if(["pending","sent","failed","shared","repeat"].includes(id)){s.state="bound";s.r=rec(w,id==="pending"?"pending":id==="failed"?"failed":"sent","phone");}
  return s;
 }
@@ -46,18 +49,21 @@ const blocks=s=>["claim","check","login","aaerror","confirm","sign","binding"].i
 function app(s,stat=false){
  const w=wallets[s.w],idle=s.state==="idle"||s.state==="connecting";
  let x='<div class="app" '+(blocks(s)?'inert aria-hidden="true"':'')+'><div class="appbar"><strong>◈ &nbsp; DApp 控制台</strong>'+
- (idle?btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn ghost",s.state==="connecting"?"disabled":""):'<small>'+esc(w.address)+'</small>')+'</div><div class="apppad"><h2>我的权益</h2>';
- if(idle)x+='<p class="muted">连接钱包后查看节点权益。</p><div class="dashbox"><h3>连接钱包以继续</h3><div class="actions">'+btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn primary",s.state==="connecting"?"disabled":"")+'</div></div>';
- else if(s.state==="bound"){const r=s.r;x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("已绑定")+'</div>'+key("账号类型",r.type)+key("接收账号",esc(r.mask))+(s.w==="u"?key("收益领取资格","已解锁"):key("本钱包赠送",r.days+" 天")+key("发放状态",statusNames[r.status])+key("发放单号",r.id));
+ (idle?btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn ghost",s.state==="connecting"?"disabled":""):'<small>'+esc(w.address)+'</small>')+'</div><div class="apppad"><h2>'+(!stat&&route==="deposit"?"入金":!stat&&route==="other"?"其他页面":"我的权益")+'</h2>';
+ if(!stat&&!idle&&route==="deposit"){
+  x+='<div class="dashbox"><h3>入金</h3><p>入金无需校验 OneAI 绑定状态。</p><div class="actions">'+btn("确认入金（演示）","depositconfirm","btn primary")+'</div></div>';
+ }else if(idle)x+='<p class="muted">连接钱包后查看节点权益。</p><div class="dashbox"><h3>连接钱包以继续</h3><div class="actions">'+btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn primary",s.state==="connecting"?"disabled":"")+'</div></div>';
+ else if(s.state==="bound"){const r=s.r;x+='<div class="dashbox"><div class="dashhead"><h3>'+(eligible(s.w)?"OneAI 使用权益":"OneAI 账号")+'</h3>'+chip("已绑定")+'</div>'+key("账号类型",r.type)+key("绑定账号",esc(r.mask))+(!eligible(s.w)?key("收益领取资格","已解锁"):key("本钱包赠送",r.days+" 天")+key("发放状态",statusNames[r.status])+key("发放单号",r.id));
  if(r.status==="pending")x+='<div class="actions">'+btn("查询发放状态","grantrefresh","btn ghost")+'</div>';
  if(r.status==="failed")x+='<div class="actions">'+btn("重试发放","grantretry","btn primary")+'</div>';x+='</div>';
- } else if(s.w!=="u")x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("未绑定")+'</div>'+key("本钱包赠送",w.days+" 天")+'<div class="actions">'+btn("绑定 OneAI 账号","reopen","btn primary")+'</div></div>';
- if(!idle&&(!stat||s.state==="claim")){const source=s.claim??C.reward;x+='<div class="dashbox"><h3>'+esc(rewards[source])+'</h3><p class="muted">收益领取</p><div class="actions">'+btn("领取收益","claim","btn primary")+'</div></div>';}
+ } else if(isNode(s.w))x+='<div class="dashbox"><div class="dashhead"><h3>'+(eligible(s.w)?"OneAI 使用权益":"OneAI 账号")+'</h3>'+chip("未绑定")+'</div>'+(eligible(s.w)?key("本钱包赠送",w.days+" 天"):"")+'<div class="actions">'+btn("绑定 OneAI 账号","reopen","btn primary")+'</div></div>';
+ if(!idle&&((!stat&&route!=="deposit")||s.state==="claim")){const source=s.claim??C.reward;x+='<div class="dashbox"><h3>'+esc(rewards[source])+'</h3><p class="muted">收益领取</p><div class="actions">'+btn("领取收益","claim","btn primary")+'</div></div>';}
+ if(!idle&&!stat)x+='<div class="actions">'+btn("切换页面","navigate","btn ghost")+btn("入金","deposit","btn ghost")+'</div>';
  if(s.notice&&!blocks(s))x+='<div class="banner" role="status">'+esc(s.notice)+'</div>';
  return x+'</div></div>';
 }
 const cancel=btn("取消","dismiss","btn ghost");
-const gift=s=>s.w==="u"?"":'<div class="card">'+key("本钱包赠送",wallets[s.w].days+" 天")+'</div>';
+const gift=s=>!eligible(s.w)?"":'<div class="card">'+key("本钱包赠送",wallets[s.w].days+" 天")+'</div>';
 const notice=s=>s.notice?'<div class="banner" role="status">'+esc(s.notice)+'</div>':"";
 function layer(s,stat){
  let h="",z="",step="";
@@ -71,8 +77,8 @@ function layer(s,stat){
   step="OneAI 登录状态";h=s.state==="login"?"请先登录 OneAI":"暂时无法获取 OneAI 登录状态";
   z=s.state==="login"?'<p>请登录 OneAI 后返回奥德赛，系统将自动获取你的 OneAI 账号信息。</p>'+gift(s)+notice(s)+'<div class="actions">'+btn("前往 OneAI 登录","login","btn primary")+btn("注册 OneAI 账号","register","btn ghost")+cancel+'</div>':'<p>暂时无法获取登录状态，请稍后重试。</p>'+notice(s)+'<div class="actions">'+btn("重新核验","reopen","btn primary")+cancel+'</div>';
  } else {
-  const a=accounts[s.account],w=wallets[s.w];step=s.state==="sign"?"MetaMask · 签名授权":s.state==="binding"?"提交绑定":"确认接收账号";h=s.state==="sign"?"请在小狐狸钱包授权":s.state==="binding"?"正在绑定 OneAI 账号":"确认接收账号";
-  z='<p>'+ (s.state==="sign"?"在小狐狸钱包确认签名，授权绑定当前钱包与下方账号。无需转账。":s.state==="binding"?"正在提交绑定，请稍候。":"已获取当前登录的 OneAI 账号，请核对信息后确认绑定。")+'</p><div class="card">'+key("当前钱包",w.address)+key("账号类型",a.type)+key("接收账号",esc(a.mask))+(s.w==="u"?key("绑定用途","领取奥德赛收益"):key("本钱包赠送",w.days+" 天"))+'</div>'+notice(s);
+  const a=accounts[s.account],w=wallets[s.w];step=s.state==="sign"?"MetaMask · 签名授权":s.state==="binding"?"提交绑定":"确认绑定账号";h=s.state==="sign"?"请在小狐狸钱包授权":s.state==="binding"?"正在绑定 OneAI 账号":"确认绑定账号";
+  z='<p>'+ (s.state==="sign"?"在小狐狸钱包确认签名，授权绑定当前钱包与下方账号。无需转账。":s.state==="binding"?"正在提交绑定，请稍候。":"已获取当前登录的 OneAI 账号。每个钱包地址仅可绑定一次，请核对后确认。")+'</p><div class="card">'+key("当前钱包",w.address)+key("账号类型",a.type)+key("绑定账号",esc(a.mask))+(!eligible(s.w)?key("绑定用途",isNode(s.w)?"使用奥德赛功能":"领取奥德赛收益"):key("本钱包赠送",w.days+" 天"))+'</div>'+notice(s);
   if(s.state==="sign")z+='<div class="actions">'+btn("模拟钱包签名","signapprove","btn primary")+btn("拒绝授权","signreject","btn ghost")+'</div>';
   else if(s.state==="binding")z+='<div class="actions">'+btn("提交中…","noop","btn primary","disabled")+'</div>';
   else z+='<div class="actions">'+btn("确认绑定","commit","btn primary")+cancel+'</div>';
@@ -82,25 +88,26 @@ function layer(s,stat){
 const phone=(s,stat=false)=>'<div class="devtop"><span>H5 / DAPP</span><span>• • •</span></div><div class="surface">'+app(s,stat)+(blocks(s)?layer(s,stat):"")+'</div>';
 function render(focus=false){
  $("#device").innerHTML=phone(S);
- $("#scenes").innerHTML="<h2>场景索引</h2><p class='sidecopy'>按实际流程连续编号 01–10。04 为后期收益领取绑定限制。</p>"+sc.map(i=>'<button type="button" data-scene="'+i[0]+'" class="scene '+(S.scene===i[0]?"on":"")+'" '+(S.scene===i[0]?'aria-current="step"':'')+'>'+i[1]+' &nbsp;'+i[2]+'</button>').join("");
+ $("#scenes").innerHTML="<h2>场景索引</h2><p class='sidecopy'>按实际流程连续编号 01–11。04 为收益领取绑定限制。</p>"+sc.map(i=>'<button type="button" data-scene="'+i[0]+'" class="scene '+(S.scene===i[0]?"on":"")+'" '+(S.scene===i[0]?'aria-current="step"':'')+'>'+i[1]+' &nbsp;'+i[2]+'</button>').join("");
  $("#inspector").innerHTML="<h2>演示控制</h2><p class='sidecopy'>模拟 OneAI 登录、钱包签名及后期收益领取限制，不调用真实接口。</p>"+Object.entries(options).map(([k,o])=>"<label class='fieldlabel' for='cfg-"+k+"'>"+labels[k]+"</label><select class='control' id='cfg-"+k+"' data-config='"+k+"'>"+Object.entries(o).map(([v,l])=>"<option value='"+v+"' "+(C[k]===v?"selected":"")+">"+l+"</option>").join("")+"</select>").join("")+"<div class='actions'>"+btn("模拟 OneAI 登录后返回","returnlogin","btn ghost")+btn("重新核验 AA","recheck","btn ghost")+btn("切换节点钱包 A / B","switch","btn ghost")+btn("重试 A 的原发放单","replay","btn ghost")+btn("重置","reset","btn ghost")+"</div>";
  if(focus)$("#binding-title")?.focus({preventScroll:true});
 }
-function aa(w,claim=S.claim??null){
- const k=++epoch;S=q(w,"check","check",C.account,claim);render(true);
+function aa(w,claim=S.claim??null,intent=S.intent??null){
+ const existing=boundFor(w);if(existing){show(existing,"当前钱包已绑定，不可再次绑定。",claim);return;}
+ const k=++epoch;S=q(w,"check","check",C.account,claim,intent);render(true);
  setTimeout(()=>{if(k!==epoch)return;
- if(C.session==="none")S=q(w,"login","login",C.account,claim);
- else if(C.session==="error")S=q(w,"aaerror","check",C.account,claim);
- else S=q(w,"confirm","confirm",C.account,claim);
+ if(C.session==="none")S=q(w,"login","login",C.account,claim,intent);
+ else if(C.session==="error")S=q(w,"aaerror","check",C.account,claim,intent);
+ else S=q(w,"confirm",eligible(w)?"confirm":"confirm-normal",C.account,claim,intent);
  render(true);},400);
 }
-function openWallet(w){C.wallet=w;const r=B[w]||L[wallets[w].id];if(r){S={...q(w,"bound",w==="u"?"claim":r.status,r.account),r};render();return;}if(w==="u"){S=q(w,"regular","idle");render();return;}aa(w,null);}
-function connect(){const k=++epoch,w=C.wallet;S=q(w,"connecting","idle");render();setTimeout(()=>{if(k===epoch)openWallet(w);},220);}
-function jump(id){epoch++;S=sample(id);C.wallet=S.w;C.account=S.account;C.session=id==="login"?"none":"logged";L={};B={};if(id==="claim"){C.policy="required";C.reward="compute";}if(S.r)L[S.r.id]=S.r;if(id==="shared"||id==="repeat"){L[wallets.a.id]=rec("a","sent","phone");L[wallets.b.id]=rec("b","sent","phone");S.r=L[wallets[S.w].id];}render(blocks(S));}
-function show(r,n="",claim=S.claim??null){S={...q(r.w,"bound",r.w==="u"?"claim":r.status,r.account,claim),r,notice:n};C.wallet=r.w;render();}
+function openWallet(w){C.wallet=w;const r=boundFor(w);if(r){S={...q(w,"bound",!eligible(w)?"confirm-normal":r.status,r.account),r};render();return;}if(w==="u"){S=q(w,"regular","idle");render();return;}aa(w,null);}
+function connect(){route="home";const k=++epoch,w=C.wallet;S=q(w,"connecting","idle");render();setTimeout(()=>{if(k===epoch)openWallet(w);},220);}
+function jump(id){route="home";epoch++;S=sample(id);C.wallet=S.w;C.account=S.account;C.session=id==="login"?"none":"logged";L={};B={};if(id==="claim"){C.policy="required";C.reward="compute";}if(S.r){L[S.r.id]=S.r;B[S.w]=S.r;}if(id==="shared"||id==="repeat"){L[wallets.a.id]=rec("a","sent","phone");L[wallets.b.id]=rec("b","sent","phone");S.r=L[wallets[S.w].id];B.a=L[wallets.a.id];B.b=L[wallets.b.id];}render(blocks(S));}
+function show(r,n="",claim=S.claim??null){S={...q(r.w,"bound",!eligible(r.w)?"confirm-normal":r.status,r.account,claim),r,notice:n};C.wallet=r.w;render();}
 function upsert(w,status,a){const id=wallets[w].id;if(L[id]?.status==="sent")return L[id];if(L[id]){L[id].status=status;return L[id];}return L[id]=rec(w,status,a);}
-function signreject(){if(S.state!=="sign")return;S.state="confirm";S.scene="confirm";S.notice="钱包授权已取消，未完成绑定。请重新确认。";render(true);}
-function approve(){if(S.state!=="sign")return;if(C.signature==="reject"){signreject();return;}if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}let k=++epoch;S.state="binding";S.notice="";render(true);setTimeout(()=>{if(k!==epoch)return;const claim=S.claim;const r=S.w==="u"?(B.u={...rec("u","none",S.account),id:null}):upsert(S.w,C.grant,S.account);show(r,claim?"绑定成功，可继续领取原收益。":"",claim);},300);}
+function signreject(){if(S.state!=="sign")return;S.state="confirm";S.scene=eligible(S.w)?"confirm":"confirm-normal";S.notice="钱包授权已取消，未完成绑定。请重新确认。";render(true);}
+function approve(){if(S.state!=="sign")return;if(C.signature==="reject"){signreject();return;}if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}let k=++epoch;S.state="binding";S.notice="";render(true);setTimeout(()=>{if(k!==epoch)return;const claim=S.claim,intent=S.intent,w=S.w;const r=boundFor(w)||(!eligible(w)?{...rec(w,"none",S.account),id:null}:upsert(w,C.grant,S.account));B[w]=r;if(intent)route=intent;show(r,claim?"绑定成功，可继续领取原收益。":intent?"绑定成功，已进入目标页面。":"",claim);},300);}
 function external(kind){
  const link=document.querySelector('meta[name="oneai-'+(kind==="login"?"login":"registration")+'-url"]')?.content;
  if(link?.startsWith("https://")){window.open(link,"_blank","noopener,noreferrer");return;}
@@ -108,14 +115,17 @@ function external(kind){
 }
 const actions={connect,
  startduo(){L={};B={};connect();},
- dismiss(){if(!blocks(S)||S.state==="binding")return;epoch++;const claim=S.claim;S=q(S.w,S.w==="u"?"regular":"ready","idle",C.account,claim);render();$("#device [data-do='claim']")?.focus();},
- reopen(){if(S.claim!=null||S.w!=="u")aa(S.w,S.claim);},
- claim(){if(S.state==="idle"||S.state==="connecting"||blocks(S))return;const source=S.claim??C.reward;const w=S.w,r=B[w]||L[wallets[w].id];if(C.policy==="required"&&!r){S=q(w,"claim","claim",C.account,source);render(true);return;}S.notice="可继续领取："+rewards[source]+"（演示，不实际发起领取交易）。";render();},
+ dismiss(){if(!blocks(S)||S.state==="binding")return;epoch++;const claim=S.claim;S=q(S.w,isNode(S.w)?"ready":"regular","idle",C.account,claim);render();$("#device [data-do='claim']")?.focus();},
+ reopen(){if(S.claim!=null||isNode(S.w))aa(S.w,S.claim,S.intent);},
+ claim(){if(S.state==="idle"||S.state==="connecting"||blocks(S))return;const source=S.claim??C.reward;const w=S.w,r=boundFor(w);if((isNode(w)||C.policy==="required")&&!r){S=q(w,"claim","claim",C.account,source);render(true);return;}S.notice="可继续领取："+rewards[source]+"（演示，不实际发起领取交易）。";render();},
+ navigate(){if(S.state==="idle"||S.state==="connecting"||blocks(S))return;const target=route==="home"?"other":"home";if(isNode(S.w)&&!boundFor(S.w)){aa(S.w,null,target);return;}route=target;S.claim=null;S.notice="已切换页面。";render();},
+ deposit(){if(S.state==="idle"||S.state==="connecting"||blocks(S))return;route="deposit";S.claim=null;S.notice="";render();},
+ depositconfirm(){if(route==="deposit"&&!blocks(S)){S.notice="入金操作可继续（演示，不发起真实交易）。";render();}},
  startclaimbind(){if(S.state==="claim")aa(S.w,S.claim);},
  login(){external("login")},register(){external("register")},
  returnlogin(){if(S.state==="idle"||S.state==="connecting"||S.state==="bound"||(S.w==="u"&&S.claim==null))return;C.session="logged";aa(S.w);},
  recheck(){if(S.state!=="idle"&&S.state!=="connecting"&&S.state!=="bound"&&(S.w!=="u"||S.claim!=null))aa(S.w);},
- commit(){if(S.state!=="confirm")return;if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}S.state="sign";S.notice="";render(true);},
+ commit(){if(S.state!=="confirm")return;if(boundFor(S.w)){show(boundFor(S.w),"已绑定，不可再次绑定。");return;}if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}S.state="sign";S.notice="";render(true);},
  signapprove:approve,signreject,
  grantrefresh(){if(S.state==="bound"&&S.r.status==="pending")show(upsert(S.w,C.grant,S.r.account));},
  grantretry(){if(S.state!=="bound"||S.r.status!=="failed")return;let r=upsert(S.w,"pending",S.r.account),k=++epoch;show(r,"正在使用原发放单重试。");setTimeout(()=>{if(k===epoch)show(upsert(r.w,C.grant,r.account));},280);},
@@ -125,8 +135,8 @@ const actions={connect,
 };
 const total=uid=>Object.values(L).filter(r=>r.status==="sent"&&r.uid===uid).reduce((n,r)=>n+r.days,0);
 function switchView(v){currentView=v;const parts={demo:$("#workspace"),story:$("#story")};Object.entries(parts).forEach(([k,x])=>{x.hidden=k!==v;x.style.display=k===v?"":"none";});document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("on",b.dataset.view===v);b.setAttribute("aria-pressed",String(b.dataset.view===v));});}
-function boards(){const groups=[[0,4,"钱包连接、登录态判断与领取限制"],[4,8,"确认账号、钱包授权与时长发放"],[8,10,"累计赠送与防重复"]];
- $("#story").innerHTML='<p class="screenonly"><a href="boards.pdf">下载 V0.2 原型画板 PDF</a> · <a href="v0.1.html#boards">V0.1 封板画板</a></p>'+groups.map(([st,en,label],n)=>'<article class="sheet story'+(n?" print-break":"")+'"><div class="kicker">FLOW BOARD / '+String(n+1).padStart(2,"0")+'</div><h2>'+label+'</h2><div class="storygrid">'+sc.slice(st,en).map(i=>'<figure style="margin:0"><figcaption class="frame-label"><small>'+i[1]+'</small><b>'+i[2]+'</b></figcaption><div class="device">'+phone(sample(i[0]),true)+'</div>'+ (i[0]==="claim"?'<p class="muted" style="font-size:12px;margin-top:6px">后期规则覆盖：'+Object.values(rewards).join("、")+'。普通用户绑定后继续原领取流程，不发放节点时长。</p>':i[0]==="confirm"?'<p class="muted" style="font-size:12px;margin-top:6px">AA 可返回手机号、X、Apple ID、谷歌邮箱。点击确认绑定后调起 MetaMask 签名；拒签不绑定。</p>':'')+'</figure>').join("")+'</div></article>').join("");
+function boards(){const groups=[[0,4,"钱包连接、登录态判断与领取限制"],[4,6,"确认绑定账号：早期节点与普通用户"],[6,9,"绑定后节点赠送时长发放"],[9,11,"累计赠送与防重复"]];
+ $("#story").innerHTML='<p class="screenonly"><a href="boards.pdf">下载 V0.2 原型画板 PDF</a> · <a href="v0.1.html#boards">V0.1 封板画板</a></p>'+groups.map(([st,en,label],n)=>'<article class="sheet story'+(n?" print-break":"")+'"><div class="kicker">FLOW BOARD / '+String(n+1).padStart(2,"0")+'</div><h2>'+label+'</h2><div class="storygrid">'+sc.slice(st,en).map(i=>'<figure style="margin:0"><figcaption class="frame-label"><small>'+i[1]+'</small><b>'+i[2]+'</b></figcaption><div class="device">'+phone(sample(i[0]),true)+'</div>'+ (i[0]==="claim"?'<p class="muted" style="font-size:12px;margin-top:6px">收益领取校验覆盖：'+Object.values(rewards).join("、")+'。普通用户绑定后继续原领取流程，不发放节点时长。</p>':["confirm","confirm-normal"].includes(i[0])?'<p class="muted" style="font-size:12px;margin-top:6px">AA 可返回手机号、X、Apple ID、谷歌邮箱。确认后调起 MetaMask 签名；拒签不绑定。</p>':'')+'</figure>').join("")+'</div></article>').join("");
 }
 document.addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v){location.hash=v.dataset.view==="story"?"boards":"demo";switchView(v.dataset.view);return;}const b=e.target.closest("button");if(!b||b.disabled||b.closest("#story"))return;if(b.dataset.scene){jump(b.dataset.scene);return;}actions[b.dataset.do]?.();});
 document.addEventListener("change",e=>{const k=e.target.dataset.config;if(k){C[k]=e.target.value;if(k==="reward"&&!blocks(S)){S.claim=null;S.notice="";render();return;}if((k==="session"||k==="account")&&["check","login","aaerror","confirm","sign"].includes(S.state))aa(S.w);return;}if(e.target.id==="viewport")$("#device").classList.toggle("wide",e.target.value==="wide");});
