@@ -18,9 +18,9 @@ const chip=x=>'<span class="chip">'+x+'</span>';
 const wallets={a:{label:"节点钱包 A",address:"0x8e41…92B7",days:30,id:"GIFT-A-001"},b:{label:"节点钱包 B",address:"0xB74c…E160",days:60,id:"GIFT-B-001"},u:{label:"普通钱包",address:"0x3A62…18d4",days:0,id:""}};
 const accounts={phone:{type:"手机号",mask:"+1 202****0123",uid:"OA-6721"},x:{type:"X",mask:"@n***demo",uid:"OA-6722"},apple:{type:"Apple ID",mask:"a***@privaterelay.appleid.com",uid:"OA-6723"},google:{type:"谷歌邮箱",mask:"n***@gmail.com",uid:"OA-6724"}};
 const sc=[
+ ["idle","01","未连接钱包","点击连接 MetaMask 识别节点身份；非节点不触发绑定。"],
  ["check","00","核验 OneAI 登录态","连接钱包、确认节点身份后自动调用接口 AA；已登录直接进入 09。"],
  ["login","00A","OneAI 未登录","同一判断弹窗的未登录状态；登录／注册后返回，重新核验 AA。"],
- ["idle","01","未连接钱包","点击连接 MetaMask 识别节点身份；非节点不触发绑定。"],
  ["confirm","09","确认接收账号","展示 AA 返回的账号类型、账号信息、赠送时长。确认后调起钱包签名授权。"],
  ["pending","10","已绑定 · 发放处理中","授权成功且绑定完成，独立展示权益发放状态。"],
  ["sent","11","已绑定 · 时长到账","显示已绑定账号及当前钱包的赠送记录。"],
@@ -117,7 +117,7 @@ const actions={connect,
 };
 const total=uid=>Object.values(L).filter(r=>r.status==="sent"&&r.uid===uid).reduce((n,r)=>n+r.days,0);
 function switchView(v){currentView=v;const parts={demo:$("#workspace"),story:$("#story")};Object.entries(parts).forEach(([k,x])=>{x.hidden=k!==v;x.style.display=k===v?"":"none";});document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("on",b.dataset.view===v);b.setAttribute("aria-pressed",String(b.dataset.view===v));});}
-function boards(){const groups=[[0,3,"登录态判断与钱包连接"],[3,7,"确认账号、钱包授权与时长发放"],[7,9,"累计赠送与防重复"]];
+function boards(){const groups=[[0,3,"钱包连接与登录态判断"],[3,7,"确认账号、钱包授权与时长发放"],[7,9,"累计赠送与防重复"]];
  $("#story").innerHTML='<p class="screenonly"><a href="boards.pdf">下载 V0.2 原型画板 PDF</a> · <a href="v0.1.html#boards">V0.1 封板画板</a></p>'+groups.map(([st,en,label],n)=>'<article class="sheet story'+(n?" print-break":"")+'"><div class="kicker">FLOW BOARD / '+String(n+1).padStart(2,"0")+'</div><h2>'+label+'</h2><div class="storygrid">'+sc.slice(st,en).map(i=>'<figure style="margin:0"><figcaption class="frame-label"><small>'+i[1]+'</small><b>'+i[2]+'</b></figcaption><div class="device">'+phone(sample(i[0]),true)+'</div>'+ (i[0]==="confirm"?'<p class="muted" style="font-size:12px;margin-top:6px">AA 可返回手机号、X、Apple ID、谷歌邮箱。点击确认绑定后调起 MetaMask 签名；拒签不绑定。</p>':'')+'</figure>').join("")+'</div></article>').join("");
 }
 document.addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v){location.hash=v.dataset.view==="story"?"boards":"demo";switchView(v.dataset.view);return;}const b=e.target.closest("button");if(!b||b.disabled||b.closest("#story"))return;if(b.dataset.scene){jump(b.dataset.scene);return;}actions[b.dataset.do]?.();});
