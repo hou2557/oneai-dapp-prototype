@@ -78,7 +78,7 @@ function app(s){
  const idle=["idle","checking"].includes(s.state),w=wallets[s.w];
  let x='<div class="app" '+(blocks(s)?'inert aria-hidden="true"':'')+'><div class="appbar"><strong>◈ &nbsp; DApp 控制台</strong>'+
  (idle?button(s.state==="checking"?"连接中…":"连接 MetaMask","connect","btn ghost",s.state==="checking"?"disabled":""):'<small>'+esc(w.address)+'</small>')+
- '</div><div class="apppad"><div class="kicker">DAPP / 概览</div><h2>我的权益</h2>';
+ '</div><div class="apppad"><h2>我的权益</h2>';
  if(idle){
   x+='<p class="muted">连接钱包后查看节点权益。</p><div class="dashbox"><h3>连接钱包以继续</h3><div class="actions">'+button(s.state==="checking"?"连接中…":"连接 MetaMask","connect","btn primary",s.state==="checking"?"disabled":"")+'</div></div>';
  }else if(s.state==="bound"){
