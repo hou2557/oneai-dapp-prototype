@@ -74,7 +74,7 @@ function app(s,stat=false){
    x+='<div class="dashbox"><div class="dashhead"><h3>'+(eligible(s.w)?"OneAI 使用权益":"OneAI 账号")+'</h3>'+chip("已绑定")+'</div>'+key("账号类型",r.type)+key("绑定账号",esc(r.mask));
    if(eligible(s.w)){
     const t=aggregate(s.w,stat?s.orders:walletOrders(s.w));
-    x+=key("累计赠送时长",t.due+" 天")+key("已到账时长",t.sent+" 天")+key("未到账时长",(t.pending+t.failed)+" 天")+key("发放状态",t.failed?(t.pending?"部分失败 / 处理中":"存在发放失败"):statusNames[aggStatus(t)]);
+    x+=key("已到账时长",t.sent+" 天")+key("发放状态",t.failed?(t.pending?"部分失败 / 处理中":"存在发放失败"):statusNames[aggStatus(t)]);
     if(t.pending)x+='<div class="actions">'+btn("查询发放状态","grantrefresh","btn ghost")+'</div>';
     if(t.failed)x+='<div class="actions">'+btn("重试发放","grantretry","btn primary")+'</div>';
    }
