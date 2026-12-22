@@ -1,303 +1,130 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="oneai-registration-url" content=""><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneAI × DApp | 节点权益原型</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="oneai-registration-url" content=""><meta name="oneai-login-url" content=""><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneAI × DApp | 节点权益原型</title>
 <style>
 :root{--paper:#f4f4f4;--white:#fff;--ink:#151515;--muted:#616161;--line:#d9d9d9;--mid:#ebebeb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #4e4e4e;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48}h1,h2,h3,p{margin:0}p+p{margin-top:8px}a{color:inherit}small,.muted{color:var(--muted)}.mast{background:#171717;color:white;border-bottom:1px solid #333}.head{max-width:1470px;margin:auto;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}.product{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;border:1px solid #666;border-radius:9px;width:39px;height:39px;font-weight:850;font-size:20px;background:#333}.head strong{display:block;font-size:16px}.head small{color:#ccc}.head .stamp{font:12px ui-monospace,monospace;border:1px solid #555;padding:6px 10px;border-radius:5px;white-space:nowrap}.shell{max-width:1470px;margin:auto;padding:24px 30px 40px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:0 0 18px}.kicker{font:650 11px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:4px 0 7px;letter-spacing:-.035em}.viewnav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#eaeaea;flex:none}.viewnav button{white-space:nowrap;border:0;border-radius:6px;background:transparent;padding:7px 12px}.viewnav button.on{background:white;font-weight:700;box-shadow:0 1px 3px #0002}.grid{display:grid;grid-template-columns:minmax(185px,245px) minmax(370px,1fr) minmax(230px,290px);gap:16px;align-items:start}.panel,.stage{border:1px solid var(--line);border-radius:14px;background:#fff}.panel{padding:17px}.panel h2{font-size:15px;margin:0 0 10px}.panel h3{font-size:13px;margin:15px 0 6px}.scene{display:block;width:100%;text-align:left;padding:8px 9px;border:1px solid transparent;background:none;border-radius:7px;margin:2px 0;font-size:13px}.scene.on{background:#ebebeb;border-color:#cecece;font-weight:750}.scene:hover,.btn.ghost:hover{background:#e9e9e9}.sthead{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;gap:8px}.sthead label{font-size:12px;color:var(--muted)}.sthead select{padding:4px 7px;background:white;border:1px solid #bbb;border-radius:5px}.stage{background-color:#ededed;background-image:radial-gradient(#c7c7c7 .7px,transparent .7px);background-size:14px 14px;overflow:hidden}.sthead{background:#fff}.preview{padding:18px 10px 20px;display:grid;place-items:center}.device{width:min(100%,390px);background:white;border:6px solid #232323;border-radius:25px;overflow:hidden;min-height:660px;position:relative;box-shadow:0 8px 24px #0002;display:flex;flex-direction:column}.device.wide{width:100%}.devtop{height:27px;background:#202020;color:white;font:11px ui-monospace,monospace;display:flex;justify-content:space-between;align-items:center;padding:0 11px}.surface{min-height:630px;position:relative;display:grid;align-content:start;flex:1}.app{padding-bottom:28px;grid-area:1/1}.appbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #ddd;background:white}.appbar strong{font-size:14px}.appbar small{font:10px ui-monospace,monospace}.apppad{padding:20px 13px}.dashbox,.card{border:1px solid #d4d4d4;border-radius:10px;padding:12px;background:#f6f6f6}.dashbox{margin-top:13px}.dashhead{display:flex;justify-content:space-between;gap:6px;align-items:start}.dashhead h3{font-size:15px}.key{display:flex;justify-content:space-between;gap:8px;align-items:start;padding:6px 0;font-size:13px}.key span:first-child{color:#5d5d5d}.key strong{text-align:right;overflow-wrap:anywhere}.chip{background:#ebebeb;border:1px solid #c6c6c6;border-radius:99px;padding:2px 8px;white-space:nowrap;font-size:11px}.overlay{grid-area:1/1;z-index:2;min-height:630px;display:grid;place-items:center;padding:16px 10px;background:#0008}.dialog{width:100%;max-width:410px;border-radius:13px;padding:16px;background:white;box-shadow:0 10px 30px #0004}.dialog h2{font-size:22px;line-height:1.25;margin:5px 0 6px}.dialog p,.dialog .help{font-size:13px;color:#4e4e4e}.step{font-size:11px;color:#505050;font-weight:700;letter-spacing:.04em}.card{margin:11px 0;padding:9px 11px}.card strong.num{font-size:21px;line-height:1.2}.methodgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 9px}.method{padding:6px 5px;border:1px solid #c8c8c8;background:white;border-radius:6px;font-size:12px;min-height:35px}.method.on{border:2px solid #161616;background:#efefef;font-weight:800;padding:5px 4px}label.fieldlabel{font-size:13px;font-weight:740;display:block;margin:7px 0 4px}.inputs{display:flex;gap:6px}.inputs select{width:96px;flex:none}.inputs input{flex:1;min-width:0;width:100%}.inputs input,.inputs select{padding:8px;border:1px solid #999;border-radius:6px;background:white;min-height:40px;font-size:14px}.inputs input[aria-invalid=true]{border:2px solid #171717;padding:7px}.help{display:block;margin:5px 0}.error{color:#111!important;font-weight:740;border-left:3px solid #262626;padding-left:7px;margin:6px 0}.btn{border:1px solid #272727;border-radius:7px;padding:8px 10px;background:white;font-weight:720;min-height:37px}.btn.primary{background:#171717;color:white}.btn.ghost{border-color:#c4c4c4;background:#f5f5f5}.actions{display:grid;gap:6px;margin-top:11px}.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:9px}.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:5px 0}.banner{background:#efefef;border:1px dashed #a7a7a7;border-radius:7px;padding:8px 9px;margin-top:8px;font-size:12px;color:#363636}.control{width:100%;padding:7px;border:1px solid #aaa;border-radius:6px;background:white}.sidecopy{font-size:13px;color:#4c4c4c}.asidebox{border-top:1px solid #dedede;margin-top:14px;padding-top:12px}.meta-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:5px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toast{font-size:12px;padding:7px;margin-top:8px;background:#eee;border-radius:6px}.subgrid{display:grid;gap:14px}.sheet{background:#fff;border:1px solid #d3d3d3;border-radius:13px;padding:20px}.sheet h2{font-size:21px;margin-bottom:10px}.sheet h3{font-size:16px;margin:15px 0 5px}.sheet p,.sheet li{color:#333}.sheet ul,.sheet ol{padding-left:23px;margin:7px 0}.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}.flow span{background:#eee;border:1px solid #c9c9c9;border-radius:6px;padding:7px 10px;font-weight:700}.matrix{width:100%;border-collapse:collapse;font-size:13px}.matrix th,.matrix td{padding:9px;text-align:left;vertical-align:top;border:1px solid #d5d5d5}.matrix th{background:#ededed}.tablewrap{overflow:auto}.storygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.story .device{width:100%;border-width:3px;border-radius:13px;box-shadow:none;min-height:0}.story .surface,.story .overlay{min-height:520px}.story .dialog{padding:10px}.story .dialog h2{font-size:18px}.story .preview{padding:0}.story .frame-label{display:flex;align-items:start;gap:7px;margin:0 0 6px}.story .frame-label small{font:12px ui-monospace,monospace;padding-top:3px}.story .frame-label b{font-size:13px}.story .device .devtop{height:21px}.story .apppad{padding:11px}.story .overlay{padding:7px}.story .dialog .help{font-size:11px}.story .dialog .btn{font-size:12px}.story h2{margin-bottom:12px}.conf{display:flex;align-items:center;gap:8px}
 @media(max-width:1060px){.grid{grid-template-columns:190px minmax(320px,1fr)}.inspector{grid-column:2}.storygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.head,.shell{padding-left:12px;padding-right:12px}.head small{display:none}.head .stamp{font-size:10px}.intro{align-items:start;flex-direction:column;gap:10px}.grid{display:flex;flex-direction:column}.stage{width:100%;order:1}.scenes{width:100%;order:2}.inspector{width:100%;order:3}.scene{width:auto;display:inline-block;margin:2px}.preview{padding:9px 5px}.device{border-width:3px}.sheet{padding:13px}.storygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.storygrid{grid-template-columns:1fr}.story .device{max-width:390px;margin:auto}.viewnav button{padding:7px 9px}}@media print{@page{size:A4 landscape;margin:10mm}body{background:white;font-size:11px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.mast,.intro,.screenonly,#workspace{display:none!important}.shell{max-width:none;padding:0}.sheet{border:0;padding:0;margin:0 0 14px;border-radius:0}.sheet h2{font-size:19px}.sheet h3{font-size:14px}.print-break{break-before:page}.storygrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.story figure{margin:0;break-inside:avoid}.story .device{border-width:2px}.story .surface,.story .overlay{min-height:420px}.story .overlay{padding:4px}.story .dialog{padding:7px}.story .dialog h2{font-size:15px}.story .dialog p,.story .dialog .help,.story .key,.story .link,.story .label{font-size:10px}.story .btn,.story .method{min-height:25px;padding:4px;font-size:10px}.story .inputs input,.story .inputs select{font-size:10px;min-height:26px;padding:4px}.story .inputs select{width:75px}.story .card{margin:6px 0;padding:6px}.story .actions{margin-top:5px;gap:4px}.story .links{margin-top:4px}.story .banner{padding:5px;margin-top:5px;font-size:10px}.story .appbar{padding:5px}.story .apppad{padding:8px}.story .dialog .num{font-size:16px}.story .devtop{height:18px}.story .frame-label{margin-bottom:4px}.matrix th,.matrix td{padding:5px}.matrix{font-size:10px}thead{display:table-header-group}tr{break-inside:avoid}.subgrid{display:block}}
-.sthead{flex-wrap:wrap}.otp-row button{white-space:nowrap;font-size:12px}.inspector .key{margin:0;padding:4px 0}.sthead .btn{font-size:12px}.stage .btn{min-height:40px}.provider-hint{max-width:34em;margin:0 0 8px;font-size:12px!important}</style></head>
-<body><header class="mast"><div class="head"><div class="product"><div class="logo" aria-hidden="true">O</div><div><strong>OneAI × DApp</strong><small>节点权益 · 产品评审工作台</small></div></div><span class="stamp">H5 / WIREFRAME / V3.0</span></div></header>
-<main class="shell"><div class="intro"><div><div class="kicker">PRODUCT PROTOTYPE</div><h1>节点绑定 OneAI</h1><p class="muted">黑白灰交互原型 · 所有钱包、账号及验证码均为演示数据</p></div><nav class="viewnav" aria-label="原型视图"><button type="button" data-view="demo" class="on">交互演示</button><button type="button" data-view="story">原型画板</button></nav></div>
+.sthead{flex-wrap:wrap}.otp-row button{white-space:nowrap;font-size:12px}.inspector .key{margin:0;padding:4px 0}.sthead .btn{font-size:12px}.stage .btn{min-height:40px}.provider-hint{max-width:34em;margin:0 0 8px;font-size:12px!important}.dialog .help{display:block;margin:8px 0}.dialog .actions>*{min-width:0}.dialog .card .key strong{overflow-wrap:anywhere}.dialog .key span{min-width:70px}.wallet-sign{border:1px solid #bbb;border-radius:10px;background:#f8f8f8;padding:12px;margin:8px 0}.version-links{font-size:12px}</style></head>
+<body><header class="mast"><div class="head"><div class="product"><div class="logo" aria-hidden="true">O</div><div><strong>OneAI × DApp</strong><small>节点权益 · 产品评审工作台</small></div></div><span class="stamp">H5 / WIREFRAME / V0.2</span></div></header>
+<main class="shell"><div class="intro"><div><div class="kicker">PRODUCT PROTOTYPE</div><h1>节点绑定 OneAI</h1><p class="muted">登录态联动绑定 · 全部账号、接口 AA 及钱包授权均为演示 · <a href="v0.1.html#demo">V0.1 封板</a></p></div><nav class="viewnav" aria-label="原型视图"><button type="button" data-view="demo" class="on">交互演示</button><button type="button" data-view="story">原型画板</button></nav></div>
 <div id="workspace" class="grid"><aside class="panel scenes" aria-label="场景索引" id="scenes"></aside><section class="stage" aria-label="预览"><div class="sthead"><strong>H5 交互预览</strong><button type="button" class="btn ghost" data-do="startduo">开始演示</button><label>画幅 <select id="viewport"><option value="mobile">390 px · 手机</option><option value="wide">自适应 · 宽屏</option></select></label></div><div class="preview"><div class="device" id="device"></div></div></section><aside class="panel inspector" id="inspector" aria-label="模拟与页面注释"></aside></div>
 <section id="story" class="subgrid" hidden></section></main>
 <script>
 "use strict";
-const $=s=>document.querySelector(s),names={phone:"手机号",email:"邮箱"},masks={phone:"+1 202****0123",email:"n***@example.com"},raw={phone:"+12025550123",email:"node@example.com"};
-const wallets={a:{label:"节点钱包 A",address:"0x8e41…92B7",days:30,id:"GIFT-A-001"},b:{label:"节点钱包 B",address:"0xB74c…E160",days:60,id:"GIFT-B-001"},u:{label:"普通钱包",address:"0x3A62…18d4",days:0,id:""}};
-const demoUID="OA-6721",demoCode="246810";
-const sc=[
-["idle","01","未连接钱包","连接钱包后判断是否具备节点权益。"],
-["phone","02","手机号绑定","填写 OneAI 已验证的手机号。"],
-["email","03","邮箱绑定","填写 OneAI 已验证的邮箱。"],
-["otp-phone","04","短信验证码","在 DApp 输入短信验证码。"],
-["otp-email","05","邮件验证码","在 DApp 输入邮件验证码。"],
-["invalid","06","账号格式错误","修正输入后可以重新发码。"],
-["wrongcode","07","验证码错误","验证码错误不提交绑定。"],
-["expired","08","验证码过期","重新发送后使用新验证码。"],
-["confirm","09","确认接收账号","核对接收账号与赠送时长，或取消绑定。"],
-["pending","10","已绑定 · 发放处理中","账户已绑定，等待权益发放。"],
-["sent","11","已绑定 · 时长到账","展示当前钱包的赠送记录。"],
-["failed","12","已绑定 · 发放失败","可以使用原发放单重试。"],
-["shared","13","多钱包累计赠送",""],
-["repeat","14","同一权益防重复",""]
-];
+const $=s=>document.querySelector(s);
 const esc=(s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const button=(label,ev,cn="btn",extra="")=>'<button type="button" class="'+cn+'" data-do="'+ev+'" '+extra+'>'+label+'</button>';
+const btn=(label,ev,cn="btn",extra="")=>'<button type="button" class="'+cn+'" data-do="'+ev+'" '+extra+'>'+label+'</button>';
 const key=(l,v)=>'<div class="key"><span>'+l+'</span><strong>'+v+'</strong></div>';
 const chip=x=>'<span class="chip">'+x+'</span>';
-const countries=[["+86","中国大陆","+86"],["+852","中国香港","+852"],["+853","中国澳门","+853"],["+886","中国台湾","+886"],["+65","新加坡","+65"],["+1","美国／加拿大","+1"],["+44","英国","+44"],["+81","日本","+81"],["+82","韩国","+82"],["+61","澳大利亚","+61"],["+49","德国","+49"],["+33","法国","+33"],["+91","印度","+91"],["+62","印度尼西亚","+62"],["+60","马来西亚","+60"],["+66","泰国","+66"],["+84","越南","+84"],["other","其他 · 输入国际号码",""]];
-
-const options={wallet:{a:"节点钱包 A",b:"节点钱包 B",u:"非节点钱包"},grant:{sent:"已确认到账",pending:"待 OneAI 确认",failed:"可重试失败"}};
-const labels={wallet:"选择钱包",grant:"发放状态"};
-const configDefaults=()=>({wallet:"a",send:"ok",bind:"ok",grant:"sent"});
-let C=configDefaults(),L={},pendingBind={},S={},version=0,currentView="demo",timer=0;
-const data=(w="a",state="form",scene="phone",m="phone")=>({w,state,scene,m,input:"",code:"",region:"+86",sent:null,problem:"",notice:"",uid:null});
-const now=()=>Date.now();
-const record=(w,status,m="phone",mask=masks[m])=>({w,status,m,mask,uid:demoUID,id:wallets[w].id,days:wallets[w].days});
-const demoChallenge=()=>({start:now(),next:now()+60000,end:now()+300000});
-function getstate(id){
- const w=id==="shared"?"b":"a",m=["email","otp-email","shared"].includes(id)?"email":"phone";
- let state=["idle","confirm"].includes(id)?id:"form";
- if(["pending","sent","failed","shared","repeat"].includes(id))state="bound";
- const q=data(w,state,id,m);
- if(["otp-phone","otp-email","wrongcode","expired","confirm","pending","sent","failed","shared","repeat"].includes(id)){q.input=raw[m];q.mask=masks[m];}
- if(["otp-phone","otp-email","wrongcode","expired"].includes(id)){q.sent=demoChallenge();q.state="otp";}
- if(id==="expired"){q.sent.end=now()-1;q.sent.next=now()-1;q.problem="验证码已过期，请重新发送。";}
- if(id==="wrongcode"){q.code="000000";q.problem="验证码不正确，请重新输入。";}
- if(id==="invalid"){q.input="123";q.problem="请输入有效的手机号。";}
- if(state==="confirm")q.uid=demoUID;
- if(state==="bound")q.r=record(w,id==="pending"?"pending":id==="failed"?"failed":"sent",m,q.mask);
- return q;
-}
-const blocks=s=>["form","otp","confirm","binding"].includes(s.state);
-const sceneFor=m=>m==="phone"?"phone":"email";
-const otpFor=m=>m==="phone"?"otp-phone":"otp-email";
+const wallets={a:{label:"节点钱包 A",address:"0x8e41…92B7",days:30,id:"GIFT-A-001"},b:{label:"节点钱包 B",address:"0xB74c…E160",days:60,id:"GIFT-B-001"},u:{label:"普通钱包",address:"0x3A62…18d4",days:0,id:""}};
+const accounts={phone:{type:"手机号",mask:"+1 202****0123",uid:"OA-6721"},x:{type:"X",mask:"@n***demo",uid:"OA-6722"},apple:{type:"Apple ID",mask:"a***@privaterelay.appleid.com",uid:"OA-6723"},google:{type:"谷歌邮箱",mask:"n***@gmail.com",uid:"OA-6724"}};
+const sc=[
+ ["check","00","核验 OneAI 登录态","连接钱包、确认节点身份后自动调用接口 AA；已登录直接进入 09。"],
+ ["login","00A","OneAI 未登录","同一判断弹窗的未登录状态；登录／注册后返回，重新核验 AA。"],
+ ["idle","01","未连接钱包","点击连接 MetaMask 识别节点身份；非节点不触发绑定。"],
+ ["confirm","09","确认接收账号","展示 AA 返回的账号类型、账号信息、赠送时长。确认后调起钱包签名授权。"],
+ ["pending","10","已绑定 · 发放处理中","授权成功且绑定完成，独立展示权益发放状态。"],
+ ["sent","11","已绑定 · 时长到账","显示已绑定账号及当前钱包的赠送记录。"],
+ ["failed","12","已绑定 · 发放失败","按原权益单重试，不重新绑定或签名。"],
+ ["shared","13","多钱包累计赠送","钱包 A 30 天 + B 60 天，接收同一账号可累计 90 天。"],
+ ["repeat","14","同一权益防重复","重试同一权益单仅更新结果，不增加时长。"]
+];
+const options={wallet:{a:"节点钱包 A",b:"节点钱包 B",u:"非节点钱包"},session:{logged:"OneAI 已登录",none:"OneAI 未登录",error:"AA 接口异常"},account:{phone:"手机号",x:"X",apple:"Apple ID",google:"谷歌邮箱"},signature:{ok:"用户同意签名",reject:"用户拒绝签名"},grant:{sent:"已确认到账",pending:"待 OneAI 确认",failed:"可重试失败"}};
+const labels={wallet:"选择钱包",session:"接口 AA 登录态",account:"AA 返回账号类型",signature:"钱包授权结果",grant:"发放状态"};
+const defaults=()=>({wallet:"a",session:"logged",account:"phone",signature:"ok",grant:"sent"});
+let C=defaults(),L={},S={},epoch=0,currentView="demo";
+const q=(w,state,scene=state,account=C.account)=>({w,state,scene,account,notice:""});
 const statusNames={pending:"发放处理中",sent:"已到账",failed:"发放失败"};
-const title=(s,stat)=>stat?"":" id='binding-title' tabindex='-1'";
-const sec=s=>Math.max(0,Math.ceil(((s.sent?.next??0)-now())/1000));
-const testmask=s=>{
- const v=s.input.trim().normalize("NFKC");
- if(s.m==="phone"){
-  const bare=v.replace(/\D/g,"");const tail=bare.slice(-4);
-  const head=v.startsWith("+")?"+":"";
-  if(v===raw.phone)return masks.phone;
-  return (head?head+bare.slice(0,3)+" ":s.region+" ")+ "****"+tail;
- }
- const [local,dom]=v.split("@");
- return local?local[0]+"***@"+dom:masks.email;
-};
+const rec=(w,status,a)=>({w,status,account:a,...accounts[a],id:wallets[w].id,days:wallets[w].days});
+function sample(id){
+ let w=id==="shared"?"b":"a",s=q(w,id,id,"phone");
+ if(["pending","sent","failed","shared","repeat"].includes(id)){s.state="bound";s.r=rec(w,id==="pending"?"pending":id==="failed"?"failed":"sent","phone");}
+ return s;
+}
+const blocks=s=>["check","login","aaerror","confirm","sign","binding"].includes(s.state);
 function app(s){
- const idle=["idle","checking"].includes(s.state),w=wallets[s.w];
+ const w=wallets[s.w],idle=s.state==="idle"||s.state==="connecting";
  let x='<div class="app" '+(blocks(s)?'inert aria-hidden="true"':'')+'><div class="appbar"><strong>◈ &nbsp; DApp 控制台</strong>'+
- (idle?button(s.state==="checking"?"连接中…":"连接 MetaMask","connect","btn ghost",s.state==="checking"?"disabled":""):'<small>'+esc(w.address)+'</small>')+
- '</div><div class="apppad"><h2>我的权益</h2>';
- if(idle){
-  x+='<p class="muted">连接钱包后查看节点权益。</p><div class="dashbox"><h3>连接钱包以继续</h3><div class="actions">'+button(s.state==="checking"?"连接中…":"连接 MetaMask","connect","btn primary",s.state==="checking"?"disabled":"")+'</div></div>';
- }else if(s.state==="bound"){
-  const r=s.r;
-  x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("已绑定")+'</div>'+key("接收账号",esc(r.mask))+key("本钱包赠送",r.days+" 天")+key("发放状态",statusNames[r.status])+key("发放单号",r.id);
-  if(r.status==="pending")x+='<div class="actions">'+button("查询发放状态","grantrefresh","btn ghost")+'</div>';
-  if(r.status==="failed")x+='<div class="actions">'+button("重试发放","grantretry","btn primary")+'</div>';
-  x+="</div>";
- }else if(s.w!=="u"){
-  x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("未绑定")+'</div>'+key("本钱包赠送",w.days+" 天")+'<div class="actions">'+button("绑定 OneAI 账号","reopen","btn primary")+'</div></div>';
- }
+ (idle?btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn ghost",s.state==="connecting"?"disabled":""):'<small>'+esc(w.address)+'</small>')+'</div><div class="apppad"><h2>我的权益</h2>';
+ if(idle)x+='<p class="muted">连接钱包后查看节点权益。</p><div class="dashbox"><h3>连接钱包以继续</h3><div class="actions">'+btn(s.state==="connecting"?"连接中…":"连接 MetaMask","connect","btn primary",s.state==="connecting"?"disabled":"")+'</div></div>';
+ else if(s.state==="bound"){const r=s.r;x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("已绑定")+'</div>'+key("账号类型",r.type)+key("接收账号",esc(r.mask))+key("本钱包赠送",r.days+" 天")+key("发放状态",statusNames[r.status])+key("发放单号",r.id);
+ if(r.status==="pending")x+='<div class="actions">'+btn("查询发放状态","grantrefresh","btn ghost")+'</div>';
+ if(r.status==="failed")x+='<div class="actions">'+btn("重试发放","grantretry","btn primary")+'</div>';x+='</div>';
+ } else if(s.w!=="u")x+='<div class="dashbox"><div class="dashhead"><h3>OneAI 使用权益</h3>'+chip("未绑定")+'</div>'+key("本钱包赠送",w.days+" 天")+'<div class="actions">'+btn("绑定 OneAI 账号","reopen","btn primary")+'</div></div>';
  if(s.notice&&!blocks(s))x+='<div class="banner" role="status">'+esc(s.notice)+'</div>';
  return x+'</div></div>';
 }
-const msg=(s,stat)=>s.problem?'<p class="error" '+(stat?'':' id="field-err" role="alert"')+'>'+esc(s.problem)+'</p>':"";
-const not=s=>s.notice?'<div class="banner" role="status">'+esc(s.notice)+'</div>':"";
-const cancelBtn=button("取消","dismiss","btn ghost");
-const goReg=button("没有 OneAI 账号？去注册","register","link");
-const gift=s=>'<div class="card"><div class="key"><span>本钱包赠送</span><strong class="num">'+wallets[s.w].days+' 天</strong></div></div>';
+const cancel=btn("取消","dismiss","btn ghost");
+const gift=s=>'<div class="card">'+key("本钱包赠送",wallets[s.w].days+" 天")+'</div>';
+const notice=s=>s.notice?'<div class="banner" role="status">'+esc(s.notice)+'</div>':"";
 function layer(s,stat){
- let z="",h="",step="";
- if(["confirm","binding"].includes(s.state)){
-  step="步骤 3 / 3 · 确认接收";h=s.state==="binding"?"正在提交绑定":"确认接收账号";
-  z='<p>赠送时长将加到这个 OneAI 账号，请核对后确认。</p><div class="card">'+key("当前钱包",wallets[s.w].address)+key("接收账号",esc(s.mask??masks[s.m]))+key("本钱包赠送",wallets[s.w].days+" 天")+'</div>'+not(s)+'<div class="actions">'+(s.state==="binding"?button("提交中…","noop","btn primary","disabled"):(s.unknown?button("查询绑定状态","bindstatus","btn primary"):button("确认绑定","commit","btn primary"))+cancelBtn)+'</div>';
- }else if(s.state==="otp"){
-  step="步骤 2 / 3 · DApp 内验证";h="输入"+(s.m==="phone"?"短信":"邮箱")+"验证码";
-  const wait=sec(s);
-  z='<p>如果该账号可以接收验证码，请查看'+(s.m==="phone"?"短信":"邮件")+'。无需离开 DApp。</p><div class="card">'+key("接收账号",esc(s.mask??masks[s.m]))+'</div><form data-submit="verify" novalidate><label class="fieldlabel" '+(stat?"":"for='account-code'")+'>6 位验证码</label><div class="inputs otp-row"><input '+(stat?"":"id='account-code' aria-describedby='otp-help"+(s.problem?" field-err":"")+"'")+' data-code inputmode="numeric" autocomplete="off" maxlength="6" placeholder="请输入验证码" value="'+esc(s.code)+'" '+(s.problem?'aria-invalid="true"':'')+'>'+button(wait?wait+" 秒后重发":"重新发送","resend","btn ghost",wait?"disabled":"")+'</div><span class="help" '+(stat?"":"id='otp-help'")+'>仅验证本次绑定，不使用 OneAI 登录验证码。</span>'+msg(s,stat)+not(s)+'<div class="actions"><button type="submit" class="btn primary">验证账号</button>'+cancelBtn+'</div></form><div class="links">'+goReg+'</div>';
- }else{
-  step="步骤 1 / 3 · 节点钱包";h="绑定 OneAI 接收账号";
-  z='<p>绑定后，本钱包赠送的时长将加到所选 OneAI 账号。</p>'+gift(s)+'<strong>选择验证码接收方式</strong><div class="methodgrid" role="group" aria-label="验证码接收方式">'+Object.entries(names).map(([v,n])=>button(n,"method-"+v,"method"+(s.m===v?" on":""),'aria-pressed="'+(s.m===v)+'"')).join("")+'</div><span class="help provider-hint">使用 X 或 Apple 注册？请填写你在 OneAI 已验证的手机号或邮箱。</span><form data-submit="send" novalidate><label class="fieldlabel" '+(stat?"":"for='account'")+'>OneAI 已验证'+names[s.m]+'</label><div class="inputs">'+(s.m==="phone"?'<select data-region aria-label="国家或地区区号">'+countries.map(c=>'<option value="'+c[0]+'" '+(c[0]===s.region?'selected':'')+'>'+c[1]+(c[2]?' '+c[2]:'')+'</option>').join("")+'</select>':"")+'<input '+(stat?"":"id='account' aria-describedby='account-help"+(s.problem?" field-err":"")+"'")+' data-account inputmode="'+(s.m==="phone"?"tel":"email")+'" type="'+(s.m==="phone"?"tel":"email")+'" autocomplete="off" spellcheck="false" maxlength="'+(s.m==="phone"?"40":"254")+'" placeholder="'+(s.m==="phone"?"请输入手机号":"例如 node@example.com")+'" value="'+esc(s.input)+'" '+(s.problem?'aria-invalid="true"':'')+'></div><span class="help" '+(stat?"":"id='account-help'")+'>'+ (s.m==="phone"?"补充填写国家或地区区号；也可粘贴完整国际号码。":"填写 OneAI 已验证的邮箱。")+'</span>'+msg(s,stat)+not(s)+'<div class="actions"><button type="submit" class="btn primary">发送验证码</button>'+cancelBtn+'</div></form><div class="links">'+goReg+'</div>';
+ let h="",z="",step="";
+ if(s.state==="check"){
+  step="OneAI 登录状态";h="正在核验 OneAI 登录状态";
+  z='<p>正在获取当前登录的 OneAI 账号信息，请稍候。</p>'+gift(s)+'<div class="actions">'+btn("正在核验…","noop","btn primary","disabled")+cancel+'</div>';
+ } else if(s.state==="login"||s.state==="aaerror"){
+  step="OneAI 登录状态";h=s.state==="login"?"请先登录 OneAI":"暂时无法获取 OneAI 登录状态";
+  z=s.state==="login"?'<p>请登录 OneAI 后返回奥德赛，系统将自动获取你的 OneAI 账号信息。</p>'+gift(s)+notice(s)+'<div class="actions">'+btn("前往 OneAI 登录","login","btn primary")+btn("注册 OneAI 账号","register","btn ghost")+cancel+'</div>':'<p>暂时无法获取登录状态，请稍后重试。</p>'+notice(s)+'<div class="actions">'+btn("重新核验","reopen","btn primary")+cancel+'</div>';
+ } else {
+  const a=accounts[s.account],w=wallets[s.w];step=s.state==="sign"?"MetaMask · 签名授权":s.state==="binding"?"提交绑定":"确认接收账号";h=s.state==="sign"?"请在小狐狸钱包授权":s.state==="binding"?"正在绑定 OneAI 账号":"确认接收账号";
+  z='<p>'+ (s.state==="sign"?"在小狐狸钱包确认签名，授权将本节点权益绑定至下方账号。无需转账。":s.state==="binding"?"正在提交绑定，请稍候。":"已获取当前登录的 OneAI 账号，请核对信息后确认绑定。")+'</p><div class="card">'+key("当前钱包",w.address)+key("账号类型",a.type)+key("接收账号",esc(a.mask))+key("本钱包赠送",w.days+" 天")+'</div>'+notice(s);
+  if(s.state==="sign")z+='<div class="actions">'+btn("模拟钱包签名","signapprove","btn primary")+btn("拒绝授权","signreject","btn ghost")+'</div>';
+  else if(s.state==="binding")z+='<div class="actions">'+btn("提交中…","noop","btn primary","disabled")+'</div>';
+  else z+='<div class="actions">'+btn("确认绑定","commit","btn primary")+cancel+'</div>';
  }
- return '<div class="overlay" data-overlay><section class="dialog" '+(stat?'':'role="dialog" aria-modal="true" aria-labelledby="binding-title"')+'><div class="step">'+step+'</div><h2'+title(s,stat)+'>'+h+'</h2>'+z+'</section></div>';
+ return '<div class="overlay" data-overlay><section class="dialog" '+(stat?'':'role="dialog" aria-modal="true" aria-labelledby="binding-title"')+'><div class="step">'+step+'</div><h2'+(stat?"":" id='binding-title' tabindex='-1'")+'>'+h+'</h2>'+z+'</section></div>';
 }
 const phone=(s,stat=false)=>'<div class="devtop"><span>H5 / DAPP</span><span>• • •</span></div><div class="surface">'+app(s)+(blocks(s)?layer(s,stat):"")+'</div>';
-
-const total=()=>Object.values(L).filter(r=>r.status==="sent"&&r.uid===demoUID).reduce((n,r)=>n+r.days,0);
-function openWallet(w){
- version++;C.wallet=w;
- if(w==="u"){S=data(w,"regular","regular");render();return;}
- const row=L[wallets[w].id];
- if(row){S={...data(w,"bound",row.status,row.m),r:row};render();return;}
- if(pendingBind[w]){S={...pendingBind[w]};render(true);return;}
- S=data(w,"form","phone");render(true);
-}
-function jump(id){
- version++;S=getstate(id);C.wallet=S.w;L={};pendingBind={};
- if(S.r)L[S.r.id]=S.r;
- if(["shared","repeat"].includes(id)){L[wallets.a.id]=record("a","sent");L[wallets.b.id]=record("b","sent","email");S.r=L[wallets[S.w].id];}
- render(blocks(S));
-}
-function connect(){
- const token=++version,w=C.wallet;
- S=data(w,"checking","idle");render();
- setTimeout(()=>{if(token===version)openWallet(w);},220);
-}
-function validate(s){
- const v=s.input.trim().normalize("NFKC");
- if(!v)return "请填写接收账号。";
- if(s.m==="phone"){
-  const a=v.replace(/[\s()-]/g,"");
-  const validE=/^\+[1-9]\d{6,14}$/.test(a);
-  const validLocal=s.region!=="other"&&/^\d{6,14}$/.test(a)&&(s.region+a).length<=16&&(s.region!=="+86"||/^1\d{10}$/.test(a));
-  return validE||validLocal?"":"请输入有效的国际手机号。";
- }
- return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"":"请输入有效的邮箱地址。";
-}
-function issue(resend=false){
- if(resend&&sec(S)>0)return;
- const error=validate(S);
- if(error){S.problem=error;S.scene="invalid";render();$("#account")?.focus();return;}
- if(["down","limit"].includes(C.send)){
-  S.problem=C.send==="limit"?"发送过于频繁，请稍后重试。":"验证码服务暂不可用，请稍后重试。";
-  render();return;
- }
- S.problem="";S.notice=C.send==="missing"?"未收到？请检查账号、短信或垃圾邮件，也可换一种方式。":"";
- S.mockUnavailable=C.send==="missing";S.mask=testmask(S);S.sent=demoChallenge();S.code="";S.bad=0;
- S.state="otp";S.scene=otpFor(S.m);render();
- $("#account-code")?.focus();
-}
-function verify(){
- if(!S.sent||now()>=S.sent.end){S.problem="验证码已过期，请重新发送。";S.scene="expired";render();$("#account-code")?.focus();return;}
- if(S.bad>=5){S.problem="本次验证次数已用完，请重新发送。";render();return;}
- if(!/^\d{6}$/.test(S.code)){S.problem="请输入完整的 6 位验证码。";render();$("#account-code")?.focus();return;}
- if(S.mockUnavailable||S.code!==demoCode){S.bad=(S.bad||0)+1;S.problem=S.bad>=5?"本次验证次数已用完，请重新发送。":"验证码不正确，请重新输入。";S.scene="wrongcode";render();$("#account-code")?.focus();return;}
- S.problem="";S.notice="";S.uid=demoUID;S.state="confirm";S.scene="confirm";S.code="";S.sent=null;render(true);
-}
-function dismiss(){
- if(!blocks(S)||S.state==="binding")return;
- const w=S.w,m=S.m;version++;
- S=data(w,"ready",sceneFor(m),m);render();
- $("#device [data-do='reopen']")?.focus();
-}
-function reopen(){
- if(S.w==="u"||S.state!=="ready")return;
- openWallet(S.w);
-}
-function upsert(w,status,m,mask){
- const k=wallets[w].id,prev=L[k];
- if(prev?.status==="sent")return prev;
- if(prev){prev.status=status;return prev;}
- return L[k]=record(w,status,m,mask);
-}
-function showBound(row,note=""){
- C.wallet=row.w; S={...data(row.w,"bound",row.status,row.m),r:row,notice:note};render();
-}
-function finishBind(note=""){
- const existing=L[wallets[S.w].id];
- const row=existing??upsert(S.w,C.grant,S.m,S.mask);
- delete pendingBind[S.w];showBound(row,note);
-}
-const actions={
- connect,
- startduo(){C=configDefaults();L={};pendingBind={};connect();},
- dismiss,
- reopen,
- register(){
-  const link=document.querySelector('meta[name="oneai-registration-url"]')?.content;
-  if(link?.startsWith("https://")){window.open(link,"_blank","noopener,noreferrer");return;}
-  S.notice="注册链接尚未配置。";render();
- },
- resend(){issue(true);},
- commit(){
-  if(S.state!=="confirm"||S.uid!==demoUID)return;
-  const k=++version;S.state="binding";render(true);
-  setTimeout(()=>{if(version!==k)return;if(C.bind==="unknown"){S.state="confirm";S.unknown=true;S.notice="暂未收到绑定结果，请查询原请求。";pendingBind[S.w]={...S};render(true);return;}finishBind();},260);
- },
- bindstatus(){if(S.state==="confirm"&&S.unknown)finishBind();},
- grantrefresh(){if(S.state!=="bound"||S.r.status!=="pending")return;const r=upsert(S.w,C.grant,S.r.m,S.r.mask);showBound(r,r.status==="pending"?"OneAI 仍在处理，之后可再查询。":"已更新原发放单状态。");},
- grantretry(){
-  if(S.state!=="bound"||S.r.status!=="failed")return;
-  const w=S.w,m=S.r.m,mask=S.r.mask,k=++version;
-  showBound(upsert(w,"pending",m,mask),"正在使用原发放单重试。");
-  setTimeout(()=>{if(version===k)showBound(upsert(w,C.grant,m,mask));},260);
- },
- switch(){C.wallet=S.w==="a"?"b":"a";connect();},
- replay(){
-  const row=L[wallets.a.id];
-  if(!row||row.status!=="sent"){S.notice="请先完成钱包 A 的赠送，才能复查这笔已到账的发放单。";render();return;}
-  upsert("a","sent",row.m,row.mask);
-  showBound(row);S.scene="repeat";render();
- },
- example(){
-  if(S.state==="otp"){S.code=demoCode;S.problem="";render();$("#account-code")?.focus();return;}
-  if(S.state!=="form")return;
-  S.input=raw[S.m];if(S.m==="phone")S.region="+86";S.problem="";render();$("#account")?.focus();
- },
- skipwait(){if(!S.sent)return;S.sent.next=now()-1;render();},
- expire(){if(!S.sent)return;S.sent.end=now()-1;S.sent.next=now()-1;S.problem="验证码已过期，请重新发送。";S.scene="expired";render();},
- reload(){
-  version++;
-  if(S.state==="bound"){showBound(S.r,"模拟刷新：已绑定状态从服务端恢复。");return;}
-  if(blocks(S)){S=data(S.w,"form","phone");S.notice="验证码已清理，请重新获取。";render(true);return;}
-  render();
- },
- reset(){C=configDefaults();L={};jump("idle");}
-};
-function tick(){
- const b=$("#device [data-do='resend']");if(!b||S.state!=="otp")return;
- const wait=sec(S);b.disabled=wait>0;b.textContent=wait?wait+" 秒后重发":"重新发送";
-}
 function render(focus=false){
- $("#device").innerHTML=phone(S);tick();
- $("#scenes").innerHTML="<h2>场景索引</h2><p class='sidecopy'>点击切换画面。</p>"+sc.map(i=>'<button type="button" data-scene="'+i[0]+'" class="scene '+(S.scene===i[0]?"on":"")+'" '+(S.scene===i[0]?'aria-current="step"':'')+'>'+i[1]+' &nbsp;'+i[2]+'</button>').join("");
- const sf=sc.find(i=>i[0]===S.scene);
- $("#inspector").innerHTML="<h2>演示控制</h2>"+
- Object.entries(options).map(([k,o])=>"<label class='fieldlabel' for='cfg-"+k+"'>"+labels[k]+"</label><select class='control' id='cfg-"+k+"' data-config='"+k+"'>"+Object.entries(o).map(([v,l])=>"<option value='"+v+"' "+(C[k]===v?"selected":"")+">"+l+"</option>").join("")+"</select>").join("")+
- "<div class='actions'>"+button("切换节点钱包 A / B","switch","btn ghost")+button("填入测试账号或验证码","example","btn ghost")+button("模拟验证码过期","expire","btn ghost")+button("跳过补发等待","skipwait","btn ghost")+button("重试 A 的原发放单","replay","btn ghost")+button("重置","reset","btn ghost")+"</div>";
+ $("#device").innerHTML=phone(S);
+ $("#scenes").innerHTML="<h2>场景索引</h2><p class='sidecopy'>保留原编号；00 / 00A 为新增登录态判断。</p>"+sc.map(i=>'<button type="button" data-scene="'+i[0]+'" class="scene '+(S.scene===i[0]?"on":"")+'" '+(S.scene===i[0]?'aria-current="step"':'')+'>'+i[1]+' &nbsp;'+i[2]+'</button>').join("");
+ $("#inspector").innerHTML="<h2>演示控制</h2><p class='sidecopy'>模拟 OneAI 登录和钱包签名，不调用真实接口。</p>"+Object.entries(options).map(([k,o])=>"<label class='fieldlabel' for='cfg-"+k+"'>"+labels[k]+"</label><select class='control' id='cfg-"+k+"' data-config='"+k+"'>"+Object.entries(o).map(([v,l])=>"<option value='"+v+"' "+(C[k]===v?"selected":"")+">"+l+"</option>").join("")+"</select>").join("")+"<div class='actions'>"+btn("模拟 OneAI 登录后返回","returnlogin","btn ghost")+btn("重新核验 AA","recheck","btn ghost")+btn("切换节点钱包 A / B","switch","btn ghost")+btn("重试 A 的原发放单","replay","btn ghost")+btn("重置","reset","btn ghost")+"</div>";
  if(focus)$("#binding-title")?.focus({preventScroll:true});
 }
-function switchView(v){
- currentView=v;
- const parts={demo:$("#workspace"),story:$("#story")};
- Object.entries(parts).forEach(([k,x])=>{x.hidden=k!==v;x.style.display=k===v?"":"none";});
- document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("on",b.dataset.view===v);b.setAttribute("aria-pressed",String(b.dataset.view===v));});
+function aa(w){
+ const k=++epoch;S=q(w,"check");render(true);
+ setTimeout(()=>{if(k!==epoch)return;
+ if(C.session==="none")S=q(w,"login");
+ else if(C.session==="error")S=q(w,"aaerror","check");
+ else S=q(w,"confirm","confirm");
+ render(true);},400);
 }
-function boards(){
- const groups=[[0,4,"钱包连接与绑定入口"],[4,8,"验证码与输入异常"],[8,12,"确认绑定与时长发放"],[12,14,"累计赠送与防重复"]];
- $("#story").innerHTML='<p class="screenonly"><a href="boards.pdf">下载原型画板 PDF</a></p>'+groups.map(([st,en,label],n)=>'<article class="sheet story'+(n?" print-break":"")+'"><div class="kicker">FLOW BOARD / '+String(n+1).padStart(2,"0")+'</div><h2>'+label+'</h2><div class="storygrid">'+sc.slice(st,en).map(i=>'<figure style="margin:0"><figcaption class="frame-label"><small>'+i[1]+'</small><b>'+i[2]+'</b></figcaption><div class="device">'+phone(getstate(i[0]),true)+'</div></figure>').join("")+'</div></article>').join("");
+function openWallet(w){C.wallet=w;const r=L[wallets[w].id]; if(w==="u"){S=q(w,"regular","idle");render();return;}if(r){S={...q(w,"bound",r.status,r.account),r};render();return;}aa(w);}
+function connect(){const k=++epoch,w=C.wallet;S=q(w,"connecting","idle");render();setTimeout(()=>{if(k===epoch)openWallet(w);},220);}
+function jump(id){epoch++;S=sample(id);C.wallet=S.w;C.account=S.account;C.session=id==="login"?"none":"logged";L={};if(S.r)L[S.r.id]=S.r;if(id==="shared"||id==="repeat"){L[wallets.a.id]=rec("a","sent","phone");L[wallets.b.id]=rec("b","sent","phone");S.r=L[wallets[S.w].id];}render(blocks(S));}
+function show(r,n=""){S={...q(r.w,"bound",r.status,r.account),r,notice:n};C.wallet=r.w;render();}
+function upsert(w,status,a){const id=wallets[w].id;if(L[id]?.status==="sent")return L[id];if(L[id]){L[id].status=status;return L[id];}return L[id]=rec(w,status,a);}
+function signreject(){if(S.state!=="sign")return;S.state="confirm";S.scene="confirm";S.notice="钱包授权已取消，未完成绑定。请重新确认。";render(true);}
+function approve(){if(S.state!=="sign")return;if(C.signature==="reject"){signreject();return;}if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}let k=++epoch;S.state="binding";S.notice="";render(true);setTimeout(()=>{if(k===epoch)show(upsert(S.w,C.grant,S.account));},300);}
+function external(kind){
+ const link=document.querySelector('meta[name="oneai-'+(kind==="login"?"login":"registration")+'-url"]')?.content;
+ if(link?.startsWith("https://")){window.open(link,"_blank","noopener,noreferrer");return;}
+ S.notice="演示：已选择"+(kind==="login"?"登录":"注册")+"。正式跳转地址待 OneAI 提供；可点击演示控制中的「模拟 OneAI 登录后返回」。";render(true);
 }
-document.addEventListener("click",e=>{
- const v=e.target.closest("[data-view]");if(v){location.hash=v.dataset.view==="story"?"boards":"demo";switchView(v.dataset.view);return;}
- const b=e.target.closest("button");if(!b||b.disabled||b.closest("#story"))return;
- if(b.dataset.scene){jump(b.dataset.scene);return;}
- const ev=b.dataset.do;if(!ev)return;
- if(ev.startsWith("method-")){
-  const m=ev.slice(7);if(m===S.m)return;
-  S=data(S.w,"form",sceneFor(m),m);render();document.querySelector('[data-do="method-'+m+'"]')?.focus();return;
- }
- actions[ev]?.();
-});
-document.addEventListener("submit",e=>{
- if(!e.target.closest("#device")||!e.target.dataset.submit)return;
- e.preventDefault();if(e.target.dataset.submit==="send")issue();else verify();
-});
-document.addEventListener("input",e=>{
- if(!e.target.closest("#device"))return;
- if(e.target.hasAttribute("data-account"))S.input=e.target.value;
- else if(e.target.hasAttribute("data-code")){const x=e.target.value.normalize("NFKC").replace(/\D/g,"").slice(0,6);if(e.target.value!==x)e.target.value=x;S.code=x;}
- else return;
- if(S.problem){S.problem=""; $("#field-err")?.remove();e.target.setAttribute("aria-invalid","false");e.target.setAttribute("aria-describedby",S.state==="otp"?"otp-help":"account-help");}
-});
-document.addEventListener("change",e=>{
- if(e.target.dataset.config){C[e.target.dataset.config]=e.target.value;return;}
- if(e.target.matches("#device [data-region]")){S.region=e.target.value;S.problem="";S.scene=sceneFor(S.m);render();$("#device [data-region]")?.focus();}
- if(e.target.id==="viewport")$("#device").classList.toggle("wide",e.target.value==="wide");
-});
-document.addEventListener("keydown",e=>{
- if(currentView!=="demo"||!blocks(S)||!e.target.closest("#device"))return;
- if(e.key==="Escape"){e.preventDefault();return;}
- if(e.key==="Tab"){
-  const a=[...document.querySelectorAll("#device .dialog button:not([disabled]),#device .dialog input,#device .dialog select")];
-  if(!a.length){e.preventDefault();return;}
-  if(e.shiftKey&&(e.target===a[0]||e.target.id==="binding-title")){e.preventDefault();a.at(-1).focus();}
-  else if(!e.shiftKey&&e.target===a.at(-1)){e.preventDefault();a[0].focus();}
- }
-});
+const actions={connect,
+ startduo(){L={};connect();},
+ dismiss(){if(!blocks(S)||S.state==="binding")return;epoch++;S=q(S.w,"ready","idle");render();$("#device [data-do='reopen']")?.focus();},
+ reopen(){if(S.w!=="u")openWallet(S.w);},
+ login(){external("login")},register(){external("register")},
+ returnlogin(){if(S.w==="u"||S.state==="idle"||S.state==="connecting"||S.state==="bound")return;C.session="logged";aa(S.w);},
+ recheck(){if(S.state!=="idle"&&S.state!=="connecting"&&S.state!=="bound"&&S.w!=="u")aa(S.w);},
+ commit(){if(S.state!=="confirm")return;if(C.session!=="logged"||C.account!==S.account){aa(S.w);return;}S.state="sign";S.notice="";render(true);},
+ signapprove:approve,signreject,
+ grantrefresh(){if(S.state==="bound"&&S.r.status==="pending")show(upsert(S.w,C.grant,S.r.account));},
+ grantretry(){if(S.state!=="bound"||S.r.status!=="failed")return;let r=upsert(S.w,"pending",S.r.account),k=++epoch;show(r,"正在使用原发放单重试。");setTimeout(()=>{if(k===epoch)show(upsert(r.w,C.grant,r.account));},280);},
+ switch(){C.wallet=S.w==="a"?"b":"a";connect();},
+ replay(){const r=L[wallets.a.id];if(!r||r.status!=="sent"){S.notice="请先完成钱包 A 的赠送。";render();return;}show(upsert("a","sent",r.account),"原权益单已到账，不重复发放。");S.scene="repeat";render();},
+ reset(){C=defaults();L={};jump("idle");}
+};
+const total=uid=>Object.values(L).filter(r=>r.status==="sent"&&r.uid===uid).reduce((n,r)=>n+r.days,0);
+function switchView(v){currentView=v;const parts={demo:$("#workspace"),story:$("#story")};Object.entries(parts).forEach(([k,x])=>{x.hidden=k!==v;x.style.display=k===v?"":"none";});document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("on",b.dataset.view===v);b.setAttribute("aria-pressed",String(b.dataset.view===v));});}
+function boards(){const groups=[[0,3,"登录态判断与钱包连接"],[3,7,"确认账号、钱包授权与时长发放"],[7,9,"累计赠送与防重复"]];
+ $("#story").innerHTML='<p class="screenonly"><a href="boards.pdf">下载 V0.2 原型画板 PDF</a> · <a href="v0.1.html#boards">V0.1 封板画板</a></p>'+groups.map(([st,en,label],n)=>'<article class="sheet story'+(n?" print-break":"")+'"><div class="kicker">FLOW BOARD / '+String(n+1).padStart(2,"0")+'</div><h2>'+label+'</h2><div class="storygrid">'+sc.slice(st,en).map(i=>'<figure style="margin:0"><figcaption class="frame-label"><small>'+i[1]+'</small><b>'+i[2]+'</b></figcaption><div class="device">'+phone(sample(i[0]),true)+'</div>'+ (i[0]==="confirm"?'<p class="muted" style="font-size:12px;margin-top:6px">AA 可返回手机号、X、Apple ID、谷歌邮箱。点击确认绑定后调起 MetaMask 签名；拒签不绑定。</p>':'')+'</figure>').join("")+'</div></article>').join("");
+}
+document.addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v){location.hash=v.dataset.view==="story"?"boards":"demo";switchView(v.dataset.view);return;}const b=e.target.closest("button");if(!b||b.disabled||b.closest("#story"))return;if(b.dataset.scene){jump(b.dataset.scene);return;}actions[b.dataset.do]?.();});
+document.addEventListener("change",e=>{const k=e.target.dataset.config;if(k){C[k]=e.target.value;if((k==="session"||k==="account")&&["check","login","aaerror","confirm","sign"].includes(S.state))aa(S.w);return;}if(e.target.id==="viewport")$("#device").classList.toggle("wide",e.target.value==="wide");});
+window.addEventListener("focus",()=>{if(S.state==="login"&&document.querySelector('meta[name="oneai-login-url"]')?.content)aa(S.w);});
+document.addEventListener("keydown",e=>{if(currentView!=="demo"||!blocks(S)||!e.target.closest("#device"))return;if(e.key==="Escape"){e.preventDefault();return;}if(e.key==="Tab"){const a=[...document.querySelectorAll("#device .dialog button:not([disabled])")];if(!a.length){e.preventDefault();return;}if(e.shiftKey&&(e.target===a[0]||e.target.id==="binding-title")){e.preventDefault();a.at(-1).focus();}else if(!e.shiftKey&&e.target===a.at(-1)){e.preventDefault();a[0].focus();}}});
 boards();jump("idle");
-const syncRoute=()=>switchView(location.hash==="#boards"?"story":"demo");
-window.addEventListener("hashchange",syncRoute);syncRoute();
-if(typeof setInterval==="function")timer=setInterval(tick,350);
+const sync=()=>switchView(location.hash==="#boards"?"story":"demo");window.addEventListener("hashchange",sync);sync();
+
 </script></body></html>
