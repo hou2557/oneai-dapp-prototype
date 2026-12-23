@@ -96,7 +96,7 @@ function layer(s,stat){
  let h="",z="",step="";
  if(s.state==="claim"){
   step="收益领取 · 绑定前置条件";h="请先绑定 OneAI 账号";
-  z='<p>绑定 OneAI 账号后，方可领取奥德赛收益。</p><div class="card">'+key("当前领取",esc(rewards[s.claim??C.reward]))+'</div><div class="actions">'+btn("立即绑定","startclaimbind","btn primary")+cancel+'</div>';
+  z='<p>绑定 OneAI 账号后，方可领取奥德赛收益。</p><div class="actions">'+btn("立即绑定","startclaimbind","btn primary")+cancel+'</div>';
  }else if(s.state==="check"){
   step="OneAI 登录状态";h="正在核验 OneAI 登录状态";
   z='<p>正在获取当前登录的 OneAI 账号信息，请稍候。</p>'+gift(s)+'<div class="actions">'+btn("正在核验…","noop","btn primary","disabled")+cancel+'</div>';
